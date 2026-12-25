@@ -1,137 +1,360 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aptamer Biosensor AI</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-            min-height: 100vh;
-            color: white;
-            padding: 20px;
-        }
-        .container { max-width: 900px; margin: 0 auto; }
-        h1 {
-            text-align: center;
-            font-size: 2.5em;
-            margin-bottom: 10px;
-            color: #00f5ff;
-            text-shadow: 0 0 20px #00f5ff;
-        }
-        .subtitle { text-align: center; color: #aaa; margin-bottom: 30px; }
-        .card {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 15px;
-            padding: 25px;
-            margin-bottom: 20px;
-        }
-        textarea {
-            width: 100%;
-            height: 120px;
-            background: rgba(0,0,0,0.3);
-            border: 1px solid #00f5ff;
-            border-radius: 10px;
-            color: white;
-            padding: 15px;
-            font-size: 16px;
-            resize: none;
-        }
-        button {
-            width: 100%;
-            padding: 15px;
-            background: linear-gradient(90deg, #00f5ff, #0080ff);
-            border: none;
-            border-radius: 10px;
-            color: white;
-            font-size: 18px;
-            font-weight: bold;
-            cursor: pointer;
-            margin-top: 15px;
-        }
-        .result-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-top: 15px;
-        }
-        .result-item {
-            background: rgba(0,0,0,0.3);
-            border-radius: 10px;
-            padding: 15px;
-            text-align: center;
-        }
-        .label { color: #aaa; font-size: 12px; }
-        .value { font-size: 24px; font-weight: bold; color: #00f5ff; }
-        .badge {
-            display: inline-block;
-            padding: 8px 20px;
-            border-radius: 20px;
-            font-weight: bold;
-            font-size: 18px;
-            margin-top: 10px;
-        }
-        #results { display: none; margin-top: 20px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmad Aziz — Biotechnology & Bioinformatics</title>
+<meta name="description" content="Ahmad Aziz — Biotechnology student at University of the Punjab, Lahore. Research on bacterial anti-phage defense systems, bioinformatics pipelines, and AI agents for biology.">
+<meta name="author" content="Ahmad Aziz">
+<meta name="keywords" content="Ahmad Aziz, bioinformatics, phage defense, DUF5375, TerY-P, archaeal genomics, retron, DRT, CBASS, University of the Punjab, Lahore, Pakistan, molecular docking, DockPilot, GenoCrop AI, Kisaan AI, Harvex">
+
+<!-- Open Graph for link previews -->
+<meta property="og:title" content="Ahmad Aziz — Biotechnology & Bioinformatics">
+<meta property="og:description" content="Research on bacterial anti-phage defense systems and bioinformatics AI agents.">
+<meta property="og:type" content="website">
+
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --accent: #0a4d8c;
+    --accent-light: #e8f1fa;
+    --border: #e5e5e5;
+    --card-bg: #fafafa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  .container {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 32px;
+    margin-bottom: 40px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+
+  .tagline {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+
+  .affiliation {
+    font-size: 0.95rem;
+    color: var(--fg);
+    margin-bottom: 20px;
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.9rem;
+  }
+
+  .links a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  .links a:hover { border-bottom-color: var(--accent); }
+
+  section { margin-bottom: 44px; }
+
+  h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 18px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--accent-light);
+  }
+
+  h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  p { margin-bottom: 12px; }
+
+  .about p { color: var(--fg); }
+
+  .item {
+    background: var(--card-bg);
+    border-left: 3px solid var(--accent);
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    border-radius: 0 6px 6px 0;
+  }
+
+  .item h3 { color: var(--accent); margin-bottom: 4px; }
+
+  .item .meta {
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .item p {
+    font-size: 0.95rem;
+    margin-bottom: 0;
+  }
+
+  .item a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .item a:hover { text-decoration: underline; }
+
+  .skills-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .skill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+  }
+
+  .skill-label {
+    font-weight: 600;
+    min-width: 140px;
+    color: var(--fg);
+  }
+
+  .skill-values {
+    color: var(--muted);
+    font-size: 0.95rem;
+    flex: 1;
+    min-width: 200px;
+  }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    font-size: 0.85rem;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 540px) {
+    .container { padding: 28px 18px 60px; }
+    h1 { font-size: 1.7rem; }
+    h2 { font-size: 1.15rem; }
+    .skill-label { min-width: 100%; }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1419;
+      --fg: #e6e6e6;
+      --muted: #9aa0a6;
+      --accent: #6cb3ff;
+      --accent-light: #1a3a5c;
+      --border: #2a2f36;
+      --card-bg: #181c22;
+    }
+  }
+</style>
+<link rel="canonical" href="https://ahmaadaziz04-stack.github.io/">
+<meta property="og:url" content="https://ahmaadaziz04-stack.github.io/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Ahmad Aziz",
+  "alternateName": "Aptamerr",
+  "url": "https://ahmaadaziz04-stack.github.io/",
+  "affiliation": {
+    "@type": "CollegeOrUniversity",
+    "name": "University of the Punjab"
+  },
+  "identifier": "https://orcid.org/0009-0004-2765-5477",
+  "sameAs": [
+    "https://orcid.org/0009-0004-2765-5477",
+    "https://github.com/ahmaadaziz04-stack"
+  ],
+  "knowsAbout": [
+    "Bioinformatics",
+    "Biotechnology",
+    "Bacterial anti-phage defense",
+    "Molecular docking"
+  ]
+}
+</script>
 </head>
 <body>
-    <div class="container">
-        <h1>🧬 Aptamer Biosensor AI</h1>
-        <p class="subtitle">Binding Affinity Prediction & Biosensor Analysis</p>
-        <div class="card">
-            <h3>Enter Aptamer Sequence:</h3>
-            <textarea id="sequence" placeholder="Example: ATCGGCTAGCTAGCTAGCTAGCTAGCTAGCT"></textarea>
-            <button onclick="analyze()">🔬 Analyze Aptamer</button>
-        </div>
-        <div id="results" class="card">
-            <h3>📊 Analysis Results:</h3>
-            <div class="result-grid">
-                <div class="result-item">
-                    <div class="label">Sequence Length</div>
-                    <div class="value" id="length">-</div>
-                </div>
-                <div class="result-item">
-                    <div class="label">GC Content</div>
-                    <div class="value" id="gc">-</div>
-                </div>
-                <div class="result-item">
-                    <div class="label">Binding Score</div>
-                    <div class="value" id="binding">-</div>
-                </div>
-                <div class="result-item">
-                    <div class="label">Kd Value (nM)</div>
-                    <div class="value" id="kd">-</div>
-                </div>
-            </div>
-            <div style="text-align:center; margin-top:20px;">
-                <div class="label">Biosensor Sensitivity</div>
-                <div class="badge" id="sensitivity">-</div>
-            </div>
-        </div>
+<div class="container">
+
+  <header>
+    <h1>Ahmad Aziz</h1>
+    <p class="tagline">Biotechnology &middot; Bioinformatics &middot; AI for Biology</p>
+    <p class="affiliation">Department of Biotechnology, University of the Punjab, Lahore, Pakistan</p>
+    <div class="links">
+      <a href="mailto:ahmaadaziz04@gmail.com">ahmaadaziz04@gmail.com</a>
+      <a href="https://orcid.org/0009-0004-2765-5477" target="_blank" rel="noopener">ORCID</a>
+      <a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name:%22Aziz,%20Ahmad%22" target="_blank" rel="noopener">Zenodo</a>
+      <a href="https://github.com/ahmaadaziz04-stack" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <script>
-        function analyze() {
-            const sequence = document.getElementById('sequence').value.trim().toUpperCase();
-            if (!sequence) { alert('Please enter a sequence!'); return; }
-            const length = sequence.length;
-            const gc = (sequence.split('').filter(c => c === 'G' || c === 'C').length / length) * 100;
-            const binding = (gc * 0.4) + (length * 0.1);
-            const kd = binding > 0 ? (100 / binding).toFixed(4) : 0;
-            let sensitivity, color;
-            if (kd < 1) { sensitivity = 'High 🟢'; color = '#00ff88'; }
-            else if (kd < 10) { sensitivity = 'Medium 🟡'; color = '#ffaa00'; }
-            else { sensitivity = 'Low 🔴'; color = '#ff4444'; }
-            document.getElementById('length').textContent = length;
-            document.getElementById('gc').textContent = gc.toFixed(2) + '%';
-            document.getElementById('binding').textContent = binding.toFixed(2);
-            document.getElementById('kd').textContent = kd + ' nM';
-            document.getElementById('sensitivity').textContent = sensitivity;
-            document.getElementById('sensitivity').style.background = color;
-            document.getElementById('results').style.display = 'block';
-        }
-    </script>
+  </header>
+
+  <section class="about">
+    <h2>About</h2>
+    <p>I am a final-semester biotechnology student at the University of the Punjab, Lahore. My work sits at the intersection of bacterial genomics, bioinformatics pipelines, and AI agents built for biology. I write my own analysis pipelines, design computational experiments on bacterial anti-phage defense systems, and build web applications that bring bioinformatics and agricultural tools to users in Pakistan and beyond.</p>
+    <p>I work independently, without funding, and release my code and data openly.</p>
+  </section>
+
+  <section>
+    <h2>Preprints</h2>
+    <p>Not yet peer reviewed.</p>
+    <div class="item">
+      <h3>A conserved three-gene nucleic-acid-binding module at TerY-P anti-phage defense loci, distinct from the previously described TerY-P DNA-processing module</h3>
+      <p class="meta">Ahmad Aziz &middot; 2026 &middot; Zenodo preprint</p>
+      <p>A recurring accessory gene module found next to TerY-P kinases across 131 loci, with predicted DNA/RNA-binding domains.<br>
+      <a href="https://doi.org/10.5281/zenodo.25635230" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25635230</a></p>
+    </div>
+    <div class="item">
+      <h3>An uncharacterised membrane protein family encoded at the end of actinobacterial CBASS operons</h3>
+      <p class="meta">Ahmad Aziz &middot; 2026 &middot; Zenodo preprint</p>
+      <p>A protein family with no assigned domain, positioned like a CBASS effector in actinobacteria. The function has not been tested experimentally.<br>
+      <a href="https://doi.org/10.5281/zenodo.25634590" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25634590</a></p>
+    </div>
+    <div class="item">
+      <h3>Transcription-calibrated candidate noncoding RNAs and unannotated protein families across 479 complete archaeal genomes</h3>
+      <p class="meta">Ahmad Aziz, Hira Tehreen &middot; 2026 &middot; Zenodo preprint</p>
+      <p>A screen for conserved intergenic regions and proteins without a Pfam family, with intergenic candidates tested against public RNA-seq data.<br>
+      <a href="https://doi.org/10.5281/zenodo.25632900" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25632900</a></p>
+    </div>
+
+    <div class="item">
+      <h3>An uncharacterized protein related to a P4-type prophage protein recurs in retron, DRT, and CBASS defense islands</h3>
+      <p class="meta">Ahmad Aziz &middot; 2026 &middot; Zenodo preprint</p>
+      <p>Discovery that DUF5375 (PF17345), a previously unstudied protein family, recurs across three distinct bacterial anti-phage defense neighborhoods (retron, DRT, CBASS), with near-identical copies (up to 99.1% identity) across systems and a predicted structural homology to a P4-type prophage protein.<br>
+      <a href="https://doi.org/10.5281/zenodo.25078051" target="_blank" rel="noopener">DOI: 10.5281/zenodo.25078051</a></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research Projects</h2>
+
+    <div class="item">
+      <h3>Enzyme Hunter / neighbor_miner pipeline</h3>
+      <p class="meta">Computational pipeline &middot; Python</p>
+      <p>Custom computational pipeline that mines uncharacterized protein families recurring in bacterial anti-phage defense islands (retrons, DRT, CBASS, prophage integrase). This pipeline produced the DUF5375 finding above; additional candidate families are under investigation.</p>
+    </div>
+
+    <div class="item">
+      <h3>DRT3 antiphage defense &mdash; in-silico docking study</h3>
+      <p class="meta">Molecular docking &middot; HDOCK</p>
+      <p>In-silico investigation of the EcoDRT3 bacterial antiphage system. Designed an ncRNA motif substitution (ACAC &rarr; UGUG) and compared site-specific docking of the original and engineered ncRNA against DRT3A to test the role of the template motif.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Software Projects</h2>
+
+    <div class="item">
+      <h3>DockPilot &mdash; Molecular Docking Workbench</h3>
+      <p class="meta">FastAPI &middot; 3Dmol.js &middot; LLM agents</p>
+      <p>A full web workbench for molecular docking with per-stage AI agents (Protein, Structure, Ligand, Binding Site, Docking, Interactions, Validation), plus an AI Expert chat and an Auto Dock pipeline. Built as a one-platform alternative to stitching together separate docking tools.</p>
+    </div>
+
+    <div class="item">
+      <h3>GenoCrop AI &mdash; Crop Genomics Agent</h3>
+      <p class="meta">Flutter &middot; FastAPI &middot; Groq LLM &middot; NCBI Entrez</p>
+      <p>Bioinformatics AI agent for Pakistani crop genomics (cotton, wheat, rice). Automates disease-resistance gene identification via NCBI, BLAST, and PubMed, with LLM-generated plain-language explanations for students and researchers.</p>
+    </div>
+
+    <div class="item">
+      <h3>Pak Kisaan AI (Harvex) &mdash; Agricultural App</h3>
+      <p class="meta">Flask &middot; Flutter &middot; Groq &middot; Gemini &middot; OpenWeatherMap</p>
+      <p>Pakistani agricultural web and mobile application. Features: multilingual UI (Urdu, Punjabi, English), GPS-based weather alerts, a marketplace that connects farmers directly to buyers (cutting out the middleman), scan history, and an agriculture news feed with Urdu translation.</p>
+    </div>
+
+    <div class="item">
+      <h3>Protein Structure Web App (earlier project)</h3>
+      <p class="meta">PyMOL &middot; Python</p>
+      <p>Early web application taking a protein sequence as input and generating its predicted structure via PyMOL. Precursor to the DockPilot pipeline.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Wet-lab Research</h2>
+
+    <div class="item">
+      <h3>Nano-fertilizer development</h3>
+      <p class="meta">Zn, Cu, N &middot; Algal biomass</p>
+      <p>Hands-on development of an organic nano-fertilizer combining zinc, copper, and nitrogen, derived from algal biomass and leaf material. Copper also intended to act as an insecticide.</p>
+    </div>
+
+    <div class="item">
+      <h3>Reverse central dogma / protein identification</h3>
+      <p>Hands-on lab work on reverse central dogma and protein identification techniques.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-row">
+        <span class="skill-label">Languages</span>
+        <span class="skill-values">Python, JavaScript, HTML/CSS, Dart (Flutter)</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Frameworks</span>
+        <span class="skill-values">FastAPI, Flask, Flutter</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Machine Learning</span>
+        <span class="skill-values">Model training, data preprocessing, PyTorch, TensorFlow</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Bioinformatics</span>
+        <span class="skill-values">BLAST, UniProt, NCBI Entrez, AlphaFold, Foldseek, PyMOL, HDOCK, AutoDock, molecular dynamics</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">AI / LLM</span>
+        <span class="skill-values">Groq, OpenRouter, Gemini, tool-calling agents</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-label">Databases</span>
+        <span class="skill-values">PostgreSQL, SQLite</span>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Ahmad Aziz &middot; Lahore, Pakistan
+  </footer>
+
+</div>
 </body>
 </html>
